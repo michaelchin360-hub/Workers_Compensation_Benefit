@@ -1,0 +1,87 @@
+# ============================================================
+# Workers' Compensation Claim Processing Program
+# ============================================================
+# This program simulates a system that ensures injured workers
+# receive timely benefits once an injury is confirmed.
+# It also allows employers to dispute claims if they provide
+# evidence. The program determines whether benefits continue,
+# are adjusted, or if fraud is detected.
+# ============================================================
+
+print("=== Workers Compensation Claim System ===")
+
+# Step 1: Collect basic employee information
+employee_name = input("Enter employee name: ")
+injury_date = input("Enter date of injury: ")
+
+# Step 2: Ask whether the injury was confirmed by a doctor
+confirmed = input("Was the injury confirmed by a doctor? (yes/no): ")
+
+# Step 3: If injury is not confirmed, deny the claim
+if confirmed.lower() != "yes":
+    print("\nClaim denied because the injury was not medically confirmed.")
+    print("Program ending.")
+
+else:
+    # Step 4: Ask for disability rating if injury is confirmed
+    disability = input("Enter disability rating (25%, 50%, 75%, 100%): ")
+
+    # Step 5: Approve benefits immediately
+    print("\nBenefits Approved Immediately.")
+    print("Employee:", employee_name)
+    print("Date of Injury:", injury_date)
+    print("Disability Rating:", disability)
+
+    # Step 6: Ask if employer wants to dispute the claim
+    controvert = input("\nDoes the employer want to dispute the claim? (yes/no): ")
+
+    if controvert.lower() == "no":
+        # Employer does not dispute
+        print("\nBenefits will continue without interruption.")
+
+    else:
+        # Step 7: Employer must provide evidence
+        evidence = input("Did the employer provide evidence? (yes/no): ")
+
+        if evidence.lower() == "no":
+            print("\nDispute denied because no evidence was provided.")
+            print("Benefits will continue.")
+
+        else:
+            # Step 8: Case goes under review
+            print("\nCase is under review (maximum 30 days).")
+
+            fraud = input("Was fraud detected during review? (yes/no): ")
+
+            if fraud.lower() == "yes":
+                # Fraud scenario
+                print("\nFraud confirmed.")
+                print("Employee must repay all benefits received.")
+                print("Legal action may be taken.")
+
+            else:
+                # No fraud — adjust disability if needed
+                new_rating = input("Enter new disability rating if adjusted: ")
+                print("\nNo fraud detected.")
+                print("Updated Disability Rating:", new_rating)
+                print("Benefits adjusted accordingly.")
+
+print("\n=== Program Complete ===")
+
+
+# This is a sample Python script.
+
+# Press Shift+F10 to execute it or replace it with your code.
+# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+
+
+def print_hi(name):
+    # Use a breakpoint in the code line below to debug your script.
+    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+
+
+# Press the green button in the gutter to run the script.
+if __name__ == '__main__':
+    print_hi('PyCharm')
+
+# See PyCharm help at https://www.jetbrains.com/help/pycharm/
